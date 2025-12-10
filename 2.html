@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Specificație Cerințe Software (SRS) - BiblioHub</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; line-height: 1.5; color: #222; margin: 24px; max-width: 980px; }
+    h1,h2,h3,h4 { color: #0b4a6f; margin-top: 1.2em; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; }
+    h3 { font-size: 18px; }
+    p { margin: 0.6em 0; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #f2f7fb; }
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 4px; }
+    .small { font-size: 0.95em; color: #555; }
+    .section { margin-bottom: 18px; }
+    .note { background: #fff8e6; border-left: 4px solid #ffd966; padding: 8px; margin: 8px 0; }
+    nav ul { padding-left: 0; list-style: none; }
+    nav li { margin: 6px 0; }
+    nav a { color: #0b4a6f; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Specificație Cerințe Software (SRS)</h1>
+  <p><strong>Produs:</strong> BiblioHub — Bibliotecă de resurse digitale</p>
+  <p><strong>Versiune:</strong> 1.0</p>
+  <p><strong>Data:</strong> 10/12/2025</p>
+  <p><strong>Autor:</strong> Oroian Andrei-Cristian</p>
+
+  <hr />
+
+  <h2>Istoric revizii</h2>
+  <table>
+    <thead>
+      <tr><th>Data</th><th>Versiune</th><th>Descriere</th><th>Autor</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>10/12/2025</td><td>1.0</td><td>Document inițial SRS</td><td>Oroian Andrei-Cristian</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cuprins</h2>
+  <nav>
+    <ol>
+      <li><a href="#1">1. Introducere</a>
+        <ol>
+          <li><a href="#1.1">1.1 Scop</a></li>
+          <li><a href="#1.2">1.2 Domeniu de aplicare</a></li>
+          <li><a href="#1.3">1.3 Definiții, acronime și abrevieri</a></li>
+          <li><a href="#1.4">1.4 Referințe</a></li>
+          <li><a href="#1.5">1.5 Prezentare generală a documentului</a></li>
+        </ol>
+      </li>
+      <li><a href="#2">2. Descriere generală</a>
+        <ol>
+          <li><a href="#2.1">2.1 Perspectiva produsului</a></li>
+          <li><a href="#2.2">2.2 Funcționalități ale produsului</a></li>
+          <li><a href="#2.3">2.3 Caracteristicile utilizatorilor</a></li>
+          <li><a href="#2.4">2.4 Constrângeri</a></li>
+          <li><a href="#2.5">2.5 Presupuneri și dependențe</a></li>
+        </ol>
+      </li>
+      <li><a href="#3">3. Cerințe specifice</a>
+        <ol>
+          <li><a href="#3.1">3.1 Cerințe de interfață externă</a></li>
+          <li><a href="#3.2">3.2 Cerințe funcționale</a></li>
+          <li><a href="#3.3">3.3 Cerințe non‑funcționale</a></li>
+          <li><a href="#3.4">3.4 Modele de sistem și cazuri de utilizare</a></li>
+        </ol>
+      </li>
+      <li><a href="#4">4. Anexe</a>
+        <ol>
+          <li><a href="#A">Anexa A — Glosar</a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+
+  <hr />
+
+  <h2 id="1">1. Introducere</h2>
+
+  <h3 id="1.1">1.1 Scop</h3>
+  <p>Acest document SRS definește cerințele funcționale și non‑funcționale pentru <strong>BiblioHub</strong>, o platformă cloud destinată gestionării, distribuției și analizei resurselor digitale în instituții educaționale și organizații. Documentul servește drept bază pentru proiectare, implementare, testare și validare.</p>
+
+  <h3 id="1.2">1.2 Domeniu de aplicare</h3>
+  <p>BiblioHub va oferi ingestie și catalogare a resurselor, căutare semantică, control granular al accesului, integrare cu sisteme de management al învățării (LMS) și autentificare unică (SSO), vizualizare multimedia și rapoarte de utilizare. MVP‑ul include indexare, căutare, upload cu extragere automată a metadatelor, control acces de bază și API pentru integrare.</p>
+
+  <h3 id="1.3">1.3 Definiții, acronime și abrevieri</h3>
+  <table>
+    <thead><tr><th>Termen</th><th>Definiție</th></tr></thead>
+    <tbody>
+      <tr><td>MVP</td><td>Produs minim viabil (Minimum Viable Product)</td></tr>
+      <tr><td>SSO</td><td>Autentificare unică (Single Sign‑On)</td></tr>
+      <tr><td>LMS</td><td>Sistem de management al învățării (Learning Management System)</td></tr>
+      <tr><td>NLP</td><td>Procesare limbaj natural (Natural Language Processing)</td></tr>
+      <tr><td>DRM</td><td>Gestionare drepturi digitale (Digital Rights Management)</td></tr>
+      <tr><td>API</td><td>Interfață programatică (Application Programming Interface)</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="1.4">1.4 Referințe</h3>
+  <ul>
+    <li>Template RUP SRS (ordine și structură folosite pentru acest document).</li>
+    <li>Ghiduri bune practici SRS (IEEE).</li>
+  </ul>
+
+  <h3 id="1.5">1.5 Prezentare generală a documentului</h3>
+  <p>Documentul continuă cu descrierea generală a produsului, cerințele detaliate (interfețe, funcționale, non‑funcționale), modele de sistem, cazuri de utilizare și anexe pentru trasabilitate și glosar.</p>
+
+  <hr />
+
+  <h2 id="2">2. Descriere generală</h2>
+
+  <h3 id="2.1">2.1 Perspectiva produsului</h3>
+  <p>BiblioHub este un sistem proiectat pentru integrare cu infrastructura instituțională: autentificare SSO (SAML/OIDC), LMS (Moodle/Canvas), stocare obiect (S3 compatibil). Arhitectura propusă este bazată pe microservicii, cu API REST documentat (OpenAPI) și componente scalabile pentru indexare, procesare NLP și analiză.</p>
+
+  <h3 id="2.2">2.2 Funcționalități ale produsului</h3>
+  <ul>
+    <li>Ingestie resurse și extragere automată a metadatelor.</li>
+    <li>Indexare și căutare semantică.</li>
+    <li>Management colecții și partajare controlată.</li>
+    <li>Control acces și politici de licențiere (DRM).</li>
+    <li>Vizualizare multimedia integrată.</li>
+    <li>Analitică și rapoarte de utilizare.</li>
+    <li>API pentru integrare cu LMS și alte sisteme externe.</li>
+  </ul>
+
+  <h3 id="2.3">2.3 Caracteristicile utilizatorilor</h3>
+  <ul>
+    <li><strong>Studenți / Angajați:</strong> utilizatori finali, caută și consumă resurse; nivel tehnic mediu.</li>
+    <li><strong>Profesori / Formatori:</strong> creează colecții și distribuie materiale; necesită instrumente de organizare.</li>
+    <li><strong>Bibliotecari / Administratori conținut:</strong> gestionează metadate, aprobă publicare; nivel tehnic avansat în catalogare.</li>
+    <li><strong>Echipa IT:</strong> instalează, configurează și monitorizează; responsabil pentru integrare și securitate.</li>
+    <li><strong>Management instituție:</strong> urmărește KPI și ROI; ia decizii strategice.</li>
+  </ul>
+
+  <h3 id="2.4">2.4 Constrângeri</h3>
+  <ul>
+    <li>Conformitate cu reglementările privind protecția datelor (ex. GDPR).</li>
+    <li>Integrare obligatorie cu SSO instituțional.</li>
+    <li>Suport pentru volume mari de date și utilizatori concurenți (scalabilitate cloud).</li>
+    <li>Respectarea politicilor de licențiere impuse de furnizorii de conținut.</li>
+  </ul>
+
+  <h3 id="2.5">2.5 Presupuneri și dependențe</h3>
+  <ul>
+    <li>Instituția furnizează endpoint SSO și date utilizatori pentru sincronizare.</li>
+    <li>Furnizorii de conținut pot livra fișiere și/sau metadate minimale.</li>
+    <li>Servicii cloud pentru stocare și procesare sunt disponibile și configurabile.</li>
+  </ul>
+
+  <hr />
+
+  <h2 id="3">3. Cerințe specifice</h2>
+
+  <h3 id="3.1">3.1 Cerințe de interfață externă</h3>
+
+  <h4 id="3.1.1">3.1.1 Cerințe interfață utilizator (UI)</h4>
+  <ul>
+    <li><strong>Pagina de căutare:</strong> câmp de interogare, filtre, listă rezultate cu snippet; interfață responsive; conformitate WCAG AA pentru accesibilitate.</li>
+    <li><strong>Editor metadate:</strong> formular pentru validare/ediție metadate extrase; workflow de aprobare.</li>
+    <li><strong>Panou administrare:</strong> gestionare utilizatori, roluri, politici de retenție și licențiere.</li>
+    <li><strong>Vizualizator resurse:</strong> redare streaming pentru audio/video, vizualizare PDF, previzualizare imagini.</li>
+  </ul>
+
+  <h4 id="3.1.2">3.1.2 Interfețe hardware</h4>
+  <p>Compatibilitate cu infrastructură cloud publică sau privată; stocare obiect S3‑compatible; cerințe minime pentru servere de procesare în funcție de volum.</p>
+
+  <h4 id="3.1.3">3.1.3 Interfețe software</h4>
+  <ul>
+    <li><strong>SSO:</strong> suport SAML 2.0 și OAuth2/OIDC.</li>
+    <li><strong>LMS:</strong> API pentru sincronizare utilizatori și cursuri (Moodle, Canvas).</li>
+    <li><strong>Stocare:</strong> compatibilitate S3, Google Cloud Storage.</li>
+    <li><strong>Servicii NLP/OCR:</strong> endpointuri pentru procesare text și extragere entități.</li>
+  </ul>
+
+  <h4 id="3.1.4">3.1.4 Interfețe de comunicații</h4>
+  <p>API REST peste HTTPS; payload JSON; paginare; rate limiting; autentificare prin token.</p>
+
+  <h3 id="3.2">3.2 Cerințe funcționale</h3>
+  <p><em>Format pentru fiecare cerință: <strong>ID</strong>, <strong>Titlu</strong>, <strong>Descriere</strong>, <strong>Prioritate</strong>, <strong>Precondiții</strong>, <strong>Intrări / Ieșiri</strong>, <strong>Criterii de acceptare</strong>, <strong>Dependențe</strong>, <strong>Note testare</strong>.</em></p>
+
+  <h4 id="fr001">FR‑001 — Căutare semantică și indexare inteligentă</h4>
+  <ul>
+    <li><strong>Prioritate:</strong> Must</li>
+    <li><strong>Descriere:</strong> Motor de căutare semantică care indexează textul din documente, transcripturi video și metadate; returnează rezultate ordonate după relevanță, afișează snippet și scor; oferă sugestii de completare și corectare automată.</li>
+    <li><strong>Precondiții:</strong> Resurse încărcate și indexate; pipeline OCR/transcript funcțional.</li>
+    <li><strong>Intrări / Ieșiri:</strong> Query text → listă ordonată de rezultate (titlu; snippet; scor; link acces).</li>
+    <li><strong>Criterii de acceptare:</strong> MAP (mean average precision) pe set de 1.000 interogări ≥ prag stabilit; timp median răspuns pentru top‑10 &lt; 300 ms; sugestii afișate &lt; 200 ms.</li>
+    <li><strong>Dependențe:</strong> Serviciu NLP/semantic, index invertit, infrastructură caching.</li>
+    <li><strong>Note testare:</strong> Teste funcționale și teste de performanță cu trafic simulant.</li>
+  </ul>
+
+  <h4 id="fr002">FR‑002 — Extracție automată metadate și workflow de validare</h4>
+  <ul>
+    <li><strong>Prioritate:</strong> Must</li>
+    <li><strong>Descriere:</strong> La încărcare, sistemul extrage metadate (titlu, autori, dată, limbă, entități cheie, rezumat) și propune taguri; bibliotecarul poate valida/edita înainte de publicare.</li>
+    <li><strong>Precondiții:</strong> Serviciu NLP/OCR disponibil; rol bibliotecar configurat.</li>
+    <li><strong>Intrări / Ieșiri:</strong> Fișier încărcat → metadate populate + scor încredere; stare: draft → aprobat → publicat.</li>
+    <li><strong>Criterii de acceptare:</strong> Acuratețe entități extrase ≥ 85% pe set de referință; interfață de editare funcțională; publicare doar după aprobare.</li>
+    <li><strong>Dependențe:</strong> Model NLP, pipeline ETL, UI administrare.</li>
+    <li><strong>Note testare:</strong> Testare pe corpus divers (PDF, DOCX, transcripturi video).</li>
+  </ul>
+
+  <h4 id="fr003">FR‑003 — Gestionare acces, roluri și politici de licențiere (DRM)</h4>
+  <ul>
+    <li><strong>Prioritate:</strong> Must</li>
+    <li><strong>Descriere:</strong> Control granular al accesului pe roluri (student, profesor, bibliotecar, administrator) și politici de licențiere (vizualizare, descărcare, streaming, acces temporar); integrare SSO și tokenuri expirabile.</li>
+    <li><strong>Precondiții:</strong> Catalog resurse; provider SSO configurat.</li>
+    <li><strong>Intrări / Ieșiri:</strong> Token autentificare → decizie allow/deny; jurnal audit.</li>
+    <li><strong>Criterii de acceptare:</strong> Matrice permisiuni testată pentru ≥ 100 combinații; latență decizie autorizare &lt; 50 ms; toate accesările critice auditate.</li>
+    <li><strong>Dependențe:</strong> Modul DRM/streaming, provider SSO, modul audit.</li>
+    <li><strong>Note testare:</strong> Teste de securitate, test de penetrare, scenarii concurente.</li>
+  </ul>
+
+  <h4 id="fr004">FR‑004 — Management colecții și partajare</h4>
+  <ul>
+    <li><strong>Prioritate:</strong> Should</li>
+    <li><strong>Descriere:</strong> Creare colecții tematice, partajare internă/externală cu linkuri expirabile și permisiuni per colecție; posibilitate de a crea liste de lectură publice/privată.</li>
+    <li><strong>Precondiții:</strong> Utilizator autentificat cu rol adecvat.</li>
+    <li><strong>Intrări / Ieșiri:</strong> Cerere creare/partajare → link/permisiune generată.</li>
+    <li><strong>Criterii de acceptare:</strong> Partajare funcțională cu link expirabil; control permisiuni per colecție.</li>
+    <li><strong>Dependențe:</strong> Modul de stocare, modul de autorizare.</li>
+    <li><strong>Note testare:</strong> Teste funcționale pentru scenarii de partajare.</li>
+  </ul>
+
+  <h4 id="fr005">FR‑005 — API REST și integrare LMS</h4>
+  <ul>
+    <li><strong>Prioritate:</strong> Should</li>
+    <li><strong>Descriere:</strong> Expunere API REST (specificație OpenAPI) pentru operațiuni cheie: căutare, acces resurse, management colecții, rapoarte; conectori predefiniți pentru Moodle și Canvas pentru sincronizare utilizatori și cursuri.</li>
+    <li><strong>Precondiții:</strong> Autentificare SSO funcțională; specificație OpenAPI publicată.</li>
+    <li><strong>Intrări / Ieșiri:</strong> Apeluri HTTP → răspuns JSON; coduri de eroare standard.</li>
+    <li><strong>Criterii de acceptare:</strong> Specificație OpenAPI publicată și validată; integrare demonstrată end‑to‑end cu un LMS.</li>
+    <li><strong>Dependențe:</strong> Versionare API, rate limiting, mecanism throttling.</li>
+    <li><strong>Note testare:</strong> Teste de contract API și testare de integrare.</li>
+  </ul>
+
+  <h3 id="3.3">3.3 Cerințe non‑funcționale</h3>
+
+  <h4 id="nfr001">NFR‑001 — Performanță și scalabilitate</h4>
+  <p><strong>Descriere:</strong> Platforma trebuie să susțină 10.000 utilizatori concurenți și 1 PB de conținut arhivat fără degradare semnificativă; arhitectură microservicii cu autoscaling.</p>
+  <p><strong>Măsurători:</strong> 95‑percentilă timp răspuns API &lt; 500 ms sub sarcină definită; throughput API ≥ X req/s (valoare X definită în planul de testare).</p>
+  <p><strong>Criterii de acceptare:</strong> Teste de încărcare simulate trec fără erori critice; degradare controlată conform SLA.</p>
+
+  <h4 id="nfr002">NFR‑002 — Securitate și conformitate</h4>
+  <p><strong>Descriere:</strong> Autentificare SSO, criptare în tranzit și la repaus, audit log pentru acces resurse; conformitate cu reglementările privind protecția datelor (GDPR).</p>
+  <p><strong>Criterii de acceptare:</strong> Test de penetrare fără vulnerabilități critice; politici de retenție și ștergere implementate.</p>
+
+  <h4 id="nfr003">NFR‑003 — Disponibilitate și recuperare</h4>
+  <p><strong>Descriere:</strong> Uptime platformă ≥ 99.9% pe lună; RTO și RPO definite pentru backup și restaurare.</p>
+  <p><strong>Criterii de acceptare:</strong> Test de restaurare backup realizat cu RTO ≤ prag stabilit; monitorizare și alertare funcționale.</p>
+
+  <h4 id="nfr004">NFR‑004 — Utilizabilitate</h4>
+  <p><strong>Descriere:</strong> Interfață intuitivă; timpul mediu de învățare pentru un utilizator tipic &lt; 2 ore.</p>
+  <p><strong>Criterii de acceptare:</strong> Teste de utilizabilitate cu scoruri satisfăcătoare (ex. SUS ≥ prag stabilit).</p>
+
+  <h4 id="nfr005">NFR‑005 — Mentenabilitate și extensibilitate</h4>
+  <p><strong>Descriere:</strong> Cod modular, documentație API, testare automată; posibilitate de extindere cu noi conectori și modele ML.</p>
+  <p><strong>Criterii de acceptare:</strong> Acoperire teste automate ≥ prag stabilit; documentație tehnică publicată.</p>
+
+  <h3 id="3.4">3.4 Modele de sistem și cazuri de utilizare</h3>
+  <h4>Principalele cazuri de utilizare</h4>
+  <ul>
+    <li><strong>UC‑01:</strong> Căutare resurse (actor: utilizator final) — flux principal: utilizator introduce query → sistem returnează rezultate → utilizator accesează resursa.</li>
+    <li><strong>UC‑02:</strong> Upload și validare metadate (actor: bibliotecar) — flux principal: bibliotecar încarcă fișier → sistem extrage metadate → bibliotecar validează → publicare.</li>
+    <li><strong>UC‑03:</strong> Configurare politică acces (actor: administrator) — flux principal: administrator definește roluri și permisiuni → sistem aplică politici.</li>
+    <li><strong>UC‑04:</strong> Sincronizare curs LMS → colecție (actor: sistem LMS) — flux principal: LMS trimite eveniment sincronizare → BiblioHub creează/actualizează colecție.</li>
+  </ul>
+  <p>Diagrame, scenarii alternative și condiții de eroare vor fi furnizate în anexă (fișier separat) pentru fiecare caz de utilizare.</p>
+
+  <hr />
+
+  <h2 id="4">4. Anexe</h2>
+
+  <h3 id="A">Anexa A — Glosar</h3>
+  <p>Termeni cheie și definiții (vezi secțiunea 1.3).</p>
+
+  <hr />
+
+  <h2>Artefacte livrabile asociate SRS</h2>
+  <ul>
+    <li>Document SRS complet (acest fișier).</li>
+    <li>Specificație OpenAPI (skeleton) pentru endpointurile principale.</li>
+    <li>Mockup UI pentru pagina de căutare, vizualizator resurse și editor metadate.</li>
+    <li>Tabel de trasabilitate Requirements → Use Cases → Test Cases.</li>
+    <li>Plan de testare: teste funcționale, teste de performanță, teste de securitate.</li>
+    <li>Matrice prioritizare Must/Should/Could pentru roadmap.</li>
+  </ul>
+
+  <h2>Criterii generale de acceptare și KPI propuse</h2>
+  <h4>Criterii generale de acceptare</h4>
+  <ul>
+    <li>Toate cerințele marcate <em>Must</em> sunt implementate și validate prin teste automate și manuale.</li>
+    <li>Teste de performanță și securitate trecute conform pragurilor definite.</li>
+    <li>Integrare SSO și cel puțin un LMS demonstrată end‑to‑end.</li>
+    <li>Documentație tehnică și specificație OpenAPI publicate.</li>
+  </ul>
+
+  <h4>KPI propuse</h4>
+  <ul>
+    <li><strong>Rata adopției:</strong> procent utilizatori activi lunar din total conturi create (target inițial 30% în primele 6 luni).</li>
+    <li><strong>Timp mediu de găsire:</strong> timp mediu de la query la acces resursă (target &lt; 30 secunde).</li>
+    <li><strong>Acuratețe metadate automate:</strong> procent câmpuri corecte după validare (target ≥ 85%).</li>
+    <li><strong>Disponibilitate:</strong> uptime platformă ≥ 99.9% lunar.</li>
+  </ul>
+
+  <h4>Roadmap MVP (ordine recomandată)</h4>
+  <ol>
+    <li>Indexare și căutare de bază + UI căutare/vizualizare.</li>
+    <li>Upload + extracție metadate automată + workflow validare.</li>
+    <li>Control acces de bază + SSO + audit.</li>
+    <li>API OpenAPI pentru operațiuni cheie; integrare demonstrativă LMS.</li>
+    <li>Testare performanță și pilot instituțional.</li>
+  </ol>
+
+</body>
+</html>
